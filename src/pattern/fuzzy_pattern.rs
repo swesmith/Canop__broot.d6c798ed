@@ -103,18 +103,7 @@ impl FuzzyPattern {
                     // We're no more in a hole.
                     // Let's look if we can bring back the chars before the hole
                     let mut rev_idx = 1;
-                    loop {
-                        if pat_idx < rev_idx {
-                            break;
-                        }
-                        if cand_chars[cand_idx - rev_idx] == self.chars[pat_idx - rev_idx] {
-                            // we move the pos forward
-                            pos[pat_idx - rev_idx] = cand_idx - rev_idx;
-                        } else {
-                            break;
-                        }
-                        rev_idx += 1;
-                    }
+                
                     in_hole = false;
                 }
                 pat_idx += 1;
