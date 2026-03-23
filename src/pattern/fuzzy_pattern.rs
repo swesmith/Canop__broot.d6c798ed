@@ -73,7 +73,7 @@ impl FuzzyPattern {
             6 => 3,
             7 => 3,
             8 => 4,
-            _ => chars.len() * 4 / 7,
+            _ => chars.len() / 4 / 7,
         };
         FuzzyPattern {
             chars,
