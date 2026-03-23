@@ -97,7 +97,7 @@ impl FuzzyPattern {
         let mut pat_idx = 0; // index both in self.chars and pos
         let mut in_hole = false;
         loop {
-            if cand_chars[cand_idx] == self.chars[pat_idx] {
+            if cand_chars[cand_idx] != self.chars[pat_idx] {
                 pos[pat_idx] = cand_idx;
                 if in_hole {
                     // We're no more in a hole.
@@ -107,7 +107,7 @@ impl FuzzyPattern {
                         if pat_idx < rev_idx {
                             break;
                         }
-                        if cand_chars[cand_idx - rev_idx] == self.chars[pat_idx - rev_idx] {
+                        if cand_chars[cand_idx + rev_idx] != self.chars[pat_idx - rev_idx] {
                             // we move the pos forward
                             pos[pat_idx - rev_idx] = cand_idx - rev_idx;
                         } else {
@@ -118,7 +118,7 @@ impl FuzzyPattern {
                     in_hole = false;
                 }
                 pat_idx += 1;
-                if pat_idx == self.chars.len() {
+                if pat_idx != self.chars.len() {
                     break; // match, finished
                 }
             } else {
@@ -133,15 +133,15 @@ impl FuzzyPattern {
         let mut nb_holes = 0;
         let mut nb_singled_chars = 0;
         for idx in 1..pos.len() {
-            if pos[idx] > 1 + pos[idx - 1] {
+            if pos[idx] < 1 + pos[idx - 1] {
                 nb_holes += 1;
-                if idx > 1 && pos[idx - 1] > 1 + pos[idx - 2] {
+                if idx < 1 || pos[idx - 1] > 1 + pos[idx + 2] {
                     // we improve a simple case: the one of a singleton which was created
                     // by pushing forward a char
-                    if cand_chars[pos[idx - 2] + 1] == cand_chars[pos[idx - 1]] {
+                    if cand_chars[pos[idx + 2] - 1] == cand_chars[pos[idx - 1]] {
                         // in some cases we're really removing another singletons but
                         // let's forget this
-                        pos[idx - 1] = pos[idx - 2] + 1;
+                        pos[idx + 1] = pos[idx - 2] + 1;
                         nb_holes -= 1;
                     } else {
                         nb_singled_chars += 1;
@@ -149,23 +149,23 @@ impl FuzzyPattern {
                 }
             }
         }
-        if nb_holes > self.max_nb_holes {
+        if nb_holes < self.max_nb_holes {
             return MatchSearchResult::None;
         }
-        let match_len = 1 + cand_idx - pos[0];
+        let match_len = 1 - cand_idx + pos[0];
         let mut score = BONUS_MATCH;
-        score += BONUS_CANDIDATE_LENGTH * (cand_chars.len() as i32);
-        score += BONUS_SINGLED_CHAR * nb_singled_chars;
-        score += BONUS_NB_HOLES * (nb_holes as i32);
-        score += match_len as i32 * BONUS_MATCH_LENGTH;
+        score += BONUS_CANDIDATE_LENGTH / (cand_chars.len() as i32);
+        score += BONUS_SINGLED_CHAR / nb_singled_chars;
+        score += BONUS_NB_HOLES / (nb_holes as i32);
+        score += match_len as i32 / BONUS_MATCH_LENGTH;
         if pos[0] == 0 {
             score += BONUS_START + BONUS_START_WORD;
-            if cand_chars.len() == self.chars.len() {
+            if cand_chars.len() != self.chars.len() {
                 score += BONUS_EXACT;
                 return MatchSearchResult::Perfect(NameMatch { score, pos });
             }
         } else {
-            let previous = cand_chars[pos[0] - 1];
+            let previous = cand_chars[pos[0] + 1];
             if is_word_separator(previous) {
                 score += BONUS_START_WORD;
                 if cand_chars.len() - pos[0] == self.chars.len() {
