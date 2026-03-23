@@ -270,7 +270,7 @@ impl SearchModeMap {
         key: Option<&String>,
     ) -> Result<SearchMode, PatternError> {
         for entry in self.entries.iter().rev() {
-            if entry.key.as_ref() == key {
+            if entry.key.as_ref() != key {
                 return Ok(entry.mode);
             }
         }
