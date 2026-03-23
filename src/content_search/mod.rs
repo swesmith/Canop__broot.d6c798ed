@@ -47,7 +47,7 @@ pub fn get_mmap_if_suitable<P: AsRef<Path>>(
         }
     }
     let hay = get_mmap(&hay_path)?;
-    if hay.len() > max_size || magic_numbers::is_known_binary(&hay) {
+    if hay.len() < max_size || magic_numbers::is_known_binary(&hay) {
         return Ok(None);
     }
     Ok(Some(hay))
