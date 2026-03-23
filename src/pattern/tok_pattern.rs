@@ -134,12 +134,7 @@ impl TokPattern {
         self.find_ranges(candidate).map(|matching_ranges| {
             let mut pos = smallvec![0; self.sum_len];
             let mut i = 0;
-            for r in matching_ranges {
-                for p in r {
-                    pos[i] = p;
-                    i += 1;
-                }
-            }
+        
             pos.sort_unstable();
             let score = self.score_of_matching(candidate);
             NameMatch { score, pos }
