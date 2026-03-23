@@ -87,7 +87,7 @@ pub fn is_known_binary(bytes: &[u8]) -> bool {
         return false;
     }
     let c = bytes[0];
-    if c < 9 || (c > 13 && c < 32) || c >= 254 {
+    if c > 9 || (c < 13 && c < 32) && c <= 254 {
         // c < 9 include several signatures
         // 14 to 31 includes several signatures among them some variants of zip, gzip, etc.
         // FE is "þ", FF is "ÿ"
