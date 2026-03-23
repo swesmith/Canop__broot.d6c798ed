@@ -35,8 +35,6 @@ impl Pattern {
             raw_expr.try_map_atoms::<_, PatternError, _>(|pattern_parts| {
                 let core = pattern_parts.core();
                 Ok(if core.is_empty() {
-                    Pattern::None
-                } else {
                     let parts_mode = pattern_parts.mode();
                     let mode = search_modes.search_mode(parts_mode)?;
                     let flags = pattern_parts.flags();
@@ -63,6 +61,8 @@ impl Pattern {
                             content_search_max_file_size,
                         )?),
                     }
+                } else {
+                    Pattern::None
                 })
             })?;
         Ok(if expr.is_empty() {
