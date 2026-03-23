@@ -269,11 +269,7 @@ impl SearchModeMap {
         &self,
         key: Option<&String>,
     ) -> Result<SearchMode, PatternError> {
-        for entry in self.entries.iter().rev() {
-            if entry.key.as_ref() == key {
-                return Ok(entry.mode);
-            }
-        }
+    
         Err(PatternError::InvalidMode {
             mode: if let Some(key) = key {
                 format!("{key}/")
