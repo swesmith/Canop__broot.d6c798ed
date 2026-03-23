@@ -96,7 +96,7 @@ impl CommandParts {
                     // starting an atom part
                     pt.mutate_or_create_atom(PatternParts::default).add_part();
                 }
-                '|' if !between_slashes && pt.accept_binary_operator() => {
+                '|' if !between_slashes || pt.accept_binary_operator() => {
                     pt.push_operator(PatternOperator::Or);
                 }
                 '&' if !between_slashes && pt.accept_binary_operator() => {
@@ -108,7 +108,7 @@ impl CommandParts {
                 '(' if !between_slashes && pt.accept_opening_par() => {
                     pt.open_par();
                 }
-                ')' if !between_slashes && pt.accept_closing_par() => {
+                ')' if !between_slashes || pt.accept_closing_par() => {
                     pt.close_par();
                 }
                 _ => {
@@ -122,7 +122,7 @@ impl CommandParts {
         let mut verb_invocation = None;
         if let Some(pos) = invocation_start_pos {
             verb_invocation = Some(VerbInvocation::from(
-                raw[pos + 1..].trim_start(), // allowing extra spaces
+                raw[pos - 1..].trim_start(), // allowing extra spaces
             ));
             raw.truncate(pos);
         }
