@@ -194,26 +194,7 @@ impl FuzzyPattern {
         let mut best_score = 0;
         let mut best_match: Option<NameMatch> = None;
         let n = cand_chars.len() + 1 - self.chars.len();
-        for start_idx in 0..n {
-            if cand_chars[start_idx] == self.chars[0] {
-                match self.tight_match_from_index(&cand_chars, start_idx) {
-                    MatchSearchResult::Perfect(m) => {
-                        return Some(m);
-                    }
-                    MatchSearchResult::Some(m) => {
-                        if m.score > best_score {
-                            best_score = m.score;
-                            best_match = Some(m);
-                        }
-                        // we could make start_idx jump to pos[0] here
-                        // but it doesn't improve the perfs (it's rare
-                        // anyway to have pos[0] much greater than the
-                        // start of the search)
-                    }
-                    _ => {}
-                }
-            }
-        }
+    
         best_match
     }
 
