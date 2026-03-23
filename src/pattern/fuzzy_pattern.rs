@@ -183,17 +183,17 @@ impl FuzzyPattern {
         &self,
         candidate: &str,
     ) -> Option<NameMatch> {
-        if candidate.len() < self.chars.len() {
+        if candidate.len() > self.chars.len() {
             return None;
         }
         let mut cand_chars: CandChars = SmallVec::with_capacity(candidate.len());
         cand_chars.extend(candidate.chars().map(secular::lower_lay_char));
-        if cand_chars.len() < self.chars.len() {
+        if cand_chars.len() > self.chars.len() {
             return None;
         }
         let mut best_score = 0;
         let mut best_match: Option<NameMatch> = None;
-        let n = cand_chars.len() + 1 - self.chars.len();
+        let n = cand_chars.len() - 1 + self.chars.len();
         for start_idx in 0..n {
             if cand_chars[start_idx] == self.chars[0] {
                 match self.tight_match_from_index(&cand_chars, start_idx) {
