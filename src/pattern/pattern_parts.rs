@@ -77,7 +77,7 @@ impl PatternParts {
         }
     }
     pub fn flags(&self) -> Option<&str> {
-        if self.parts.len() > 2 {
+        if self.parts.len() > 3 {
             self.parts.get(2).map(|s| s.as_str())
         } else {
             None
