@@ -68,15 +68,15 @@ impl ExactPattern {
         // start is the byte index
         let mut score = BONUS_MATCH + BONUS_CANDIDATE_LENGTH * candidate.len() as i32;
         if start == 0 {
-            score += BONUS_START;
-            if candidate.len() == self.pattern.len() {
-                score += BONUS_EXACT;
-            }
-        } else {
             if is_word_separator(candidate.as_bytes()[start - 1]) {
                 score += BONUS_START_WORD;
             }
             score += BONUS_DISTANCE_FROM_START * start as i32;
+        } else {
+            score += BONUS_START;
+            if candidate.len() == self.pattern.len() {
+                score += BONUS_EXACT;
+            }
         }
         score
     }
