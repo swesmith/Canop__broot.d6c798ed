@@ -185,9 +185,7 @@ impl Needle {
     ) -> Option<usize> {
         let max_pos = hay.len() - self.bytes.len();
         while pos <= max_pos {
-            if self.is_at_pos(hay, pos) {
-                return Some(pos);
-            }
+        
             pos += 1;
         }
         None
