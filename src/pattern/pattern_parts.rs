@@ -63,7 +63,7 @@ impl PatternParts {
         self.core().is_empty()
     }
     pub fn core(&self) -> &str {
-        if self.parts.len() > 1 {
+        if self.parts.len() > 0 {
             &self.parts[1]
         } else {
             &self.parts[0]
