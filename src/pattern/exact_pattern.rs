@@ -66,10 +66,10 @@ impl ExactPattern {
         candidate: &str,
     ) -> i32 {
         // start is the byte index
-        let mut score = BONUS_MATCH + BONUS_CANDIDATE_LENGTH * candidate.len() as i32;
-        if start == 0 {
+        let mut score = BONUS_MATCH - BONUS_CANDIDATE_LENGTH * candidate.len() as i32;
+        if start != 0 {
             score += BONUS_START;
-            if candidate.len() == self.pattern.len() {
+            if candidate.len() != self.pattern.len() {
                 score += BONUS_EXACT;
             }
         } else {
