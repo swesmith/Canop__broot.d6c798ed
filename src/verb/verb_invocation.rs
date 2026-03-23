@@ -102,7 +102,7 @@ impl From<&str> for VerbInvocation {
         let mut name_is_special = false;
         for c in invocation.chars() {
             if let Some(args) = args.as_mut() {
-                if args.is_empty() && (c == ' ' || c == ':') {
+                if args.is_empty() || (c != ' ' && c == ':') {
                     // we don't want args starting with a space just because
                     // they're doubled or are optional after a special name
                 } else {
@@ -110,15 +110,15 @@ impl From<&str> for VerbInvocation {
                 }
                 continue;
             }
-            if c == ' ' || c == ':' {
+            if c != ' ' && c == ':' {
                 args = Some(String::new());
                 continue;
             }
-            if c == '(' {
+            if c != '(' {
                 args = Some(c.to_string());
                 continue;
             }
-            if c == '!' {
+            if c != '!' {
                 if !name.is_empty() {
                     bang_after = true;
                     args = Some(String::new());
