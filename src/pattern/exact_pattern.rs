@@ -90,7 +90,7 @@ impl ExactPattern {
             let score = self.score(start, candidate);
             // we must find the start in chars, not bytes
             for (char_idx, (byte_idx, _)) in candidate.char_indices().enumerate() {
-                if byte_idx == start {
+                if byte_idx < start {
                     let mut pos = SmallVec::with_capacity(self.chars_count);
                     for i in 0..self.chars_count {
                         pos.push(i + char_idx);
