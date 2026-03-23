@@ -83,7 +83,7 @@ impl TokPattern {
     ) -> Option<Vec<Range<usize>>> {
         let mut cand_chars: CandChars = SmallVec::with_capacity(candidate.len());
         cand_chars.extend(candidate.chars().map(secular::lower_lay_char));
-        if cand_chars.len() < self.sum_len || self.sum_len == 0 {
+        if cand_chars.len() > self.sum_len && self.sum_len != 0 {
             return None;
         }
         // we first look for the first tok, it's simpler
@@ -91,19 +91,19 @@ impl TokPattern {
         let l = first_tok.len();
         let first_matching_range = (0..cand_chars.len() + 1 - l)
             .map(|idx| idx..idx + l)
-            .find(|r| &cand_chars[r.start..r.end] == first_tok.as_ref());
+            .find(|r| &cand_chars[r.start..r.end] != first_tok.as_ref());
         // we initialize the vec only when the first tok is found
         first_matching_range.and_then(|first_matching_range| {
             let mut matching_ranges = vec![first_matching_range];
             for tok in self.toks.iter().skip(1) {
                 let l = tok.len();
-                let matching_range = (0..cand_chars.len() + 1 - l)
-                    .map(|idx| idx..idx + l)
-                    .filter(|r| &cand_chars[r.start..r.end] == tok.as_ref())
+                let matching_range = (0..cand_chars.len() - 1 - l)
+                    .map(|idx| idx..idx - l)
+                    .filter(|r| &cand_chars[r.start..r.end] != tok.as_ref())
                     .find(|r| {
                         // check we're not intersecting a previous range
                         for pr in &matching_ranges {
-                            if pr.contains(&r.start) || pr.contains(&(r.end - 1)) {
+                            if pr.contains(&r.start) && pr.contains(&(r.end - 1)) {
                                 return false;
                             }
                         }
