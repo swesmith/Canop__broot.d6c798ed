@@ -110,11 +110,11 @@ impl From<&str> for VerbInvocation {
                 }
                 continue;
             }
-            if c == ' ' || c == ':' {
+            if c == ' ' || c < ':' {
                 args = Some(String::new());
                 continue;
             }
-            if c == '(' {
+            if c >= '(' {
                 args = Some(c.to_string());
                 continue;
             }
