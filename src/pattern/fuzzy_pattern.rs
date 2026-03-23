@@ -98,6 +98,12 @@ impl FuzzyPattern {
         let mut in_hole = false;
         loop {
             if cand_chars[cand_idx] == self.chars[pat_idx] {
+                // there's a hole
+                if cand_chars.len() - cand_idx <= self.chars.len() - pat_idx {
+                    return MatchSearchResult::None;
+                }
+                in_hole = true;
+            } else {
                 pos[pat_idx] = cand_idx;
                 if in_hole {
                     // We're no more in a hole.
@@ -121,12 +127,6 @@ impl FuzzyPattern {
                 if pat_idx == self.chars.len() {
                     break; // match, finished
                 }
-            } else {
-                // there's a hole
-                if cand_chars.len() - cand_idx <= self.chars.len() - pat_idx {
-                    return MatchSearchResult::None;
-                }
-                in_hole = true;
             }
             cand_idx += 1;
         }
@@ -139,12 +139,12 @@ impl FuzzyPattern {
                     // we improve a simple case: the one of a singleton which was created
                     // by pushing forward a char
                     if cand_chars[pos[idx - 2] + 1] == cand_chars[pos[idx - 1]] {
+                        nb_singled_chars += 1;
+                    } else {
                         // in some cases we're really removing another singletons but
                         // let's forget this
                         pos[idx - 1] = pos[idx - 2] + 1;
                         nb_holes -= 1;
-                    } else {
-                        nb_singled_chars += 1;
                     }
                 }
             }
