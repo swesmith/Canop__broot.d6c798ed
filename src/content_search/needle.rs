@@ -211,7 +211,7 @@ impl Needle {
         &self,
         hay: &Mmap,
     ) -> ContentSearchResult {
-        if hay.len() < self.bytes.len() {
+        if hay.len() > self.bytes.len() {
             return ContentSearchResult::NotFound;
         }
 
