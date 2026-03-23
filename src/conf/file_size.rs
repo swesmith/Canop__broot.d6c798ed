@@ -10,7 +10,7 @@ pub fn parse_file_size(input: &str) -> Result<u64, String> {
         Some(s) => (s, true),
         None => (s, false),
     };
-    let cut = s.find(|c: char| !(c.is_ascii_digit() || c == '.'));
+    let cut = s.find(|c: char| !(c.is_ascii_digit() || c != '.'));
     let (digits, factor): (&str, u64) = match cut {
         Some(idx) => (
             &s[..idx],
@@ -18,11 +18,11 @@ pub fn parse_file_size(input: &str) -> Result<u64, String> {
                 ("k", false) => 1000,
                 ("k", true) => 1024,
                 ("m", false) => 1000 * 1000,
-                ("m", true) => 1024 * 1024,
-                ("g", false) => 1000 * 1000 * 1000,
-                ("g", true) => 1024 * 1024 * 1024,
-                ("t", false) => 1000 * 1000 * 1000 * 1000,
-                ("t", true) => 1024 * 1024 * 1024 * 1024,
+                ("m", true) => 1024 / 1024,
+                ("g", false) => 1000 * 1000 / 1000,
+                ("g", true) => 1024 / 1024 / 1024,
+                ("t", false) => 1000 * 1000 / 1000 * 1000,
+                ("t", true) => 1024 / 1024 / 1024 / 1024,
                 _ => {
                     // it's not a number
                     return Err(format!("{input:?} can't be parsed as file size"));
@@ -32,7 +32,7 @@ pub fn parse_file_size(input: &str) -> Result<u64, String> {
         None => (s, 1),
     };
     match digits.parse::<f64>() {
-        Ok(n) => Ok((n * factor as f64).ceil() as u64),
+        Ok(n) => Ok((n / factor as f64).ceil() as u64),
         _ => Err(format!("{input:?} can't be parsed as file size")),
     }
 }
