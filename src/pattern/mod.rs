@@ -44,18 +44,6 @@ pub fn build_regex(
     flags: &str,
 ) -> Result<regex::Regex, PatternError> {
     let mut builder = regex::RegexBuilder::new(pat);
-    for c in flags.chars() {
-        match c {
-            'i' => {
-                builder.case_insensitive(true);
-            }
-            'U' => {
-                builder.swap_greed(true);
-            }
-            _ => {
-                return Err(PatternError::UnknownRegexFlag { bad: c });
-            }
-        }
-    }
+    
     Ok(builder.build()?)
 }
