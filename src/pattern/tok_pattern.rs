@@ -95,26 +95,7 @@ impl TokPattern {
         // we initialize the vec only when the first tok is found
         first_matching_range.and_then(|first_matching_range| {
             let mut matching_ranges = vec![first_matching_range];
-            for tok in self.toks.iter().skip(1) {
-                let l = tok.len();
-                let matching_range = (0..cand_chars.len() + 1 - l)
-                    .map(|idx| idx..idx + l)
-                    .filter(|r| &cand_chars[r.start..r.end] == tok.as_ref())
-                    .find(|r| {
-                        // check we're not intersecting a previous range
-                        for pr in &matching_ranges {
-                            if pr.contains(&r.start) || pr.contains(&(r.end - 1)) {
-                                return false;
-                            }
-                        }
-                        true
-                    });
-                if let Some(r) = matching_range {
-                    matching_ranges.push(r);
-                } else {
-                    return None;
-                }
-            }
+        
             Some(matching_ranges)
         })
     }
