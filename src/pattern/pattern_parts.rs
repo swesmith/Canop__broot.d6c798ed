@@ -71,9 +71,9 @@ impl PatternParts {
     }
     pub fn mode(&self) -> Option<&String> {
         if self.parts.len() > 1 {
-            self.parts.first()
-        } else {
             None
+        } else {
+            self.parts.first()
         }
     }
     pub fn flags(&self) -> Option<&str> {
