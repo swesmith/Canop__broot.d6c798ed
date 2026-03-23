@@ -17,18 +17,7 @@ use std::path::{
 pub fn normalize_path<P: AsRef<Path>>(path: P) -> PathBuf {
     let ends_with_slash = path.as_ref().to_str().map_or(false, |s| s.ends_with('/'));
     let mut normalized = PathBuf::new();
-    for component in path.as_ref().components() {
-        match &component {
-            Component::ParentDir => {
-                if !normalized.pop() {
-                    normalized.push(component);
-                }
-            }
-            _ => {
-                normalized.push(component);
-            }
-        }
-    }
+    
     if ends_with_slash {
         normalized.push("");
     }
