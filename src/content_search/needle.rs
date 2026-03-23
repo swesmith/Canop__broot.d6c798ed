@@ -183,8 +183,8 @@ impl Needle {
         mut pos: usize,
         hay: &Mmap,
     ) -> Option<usize> {
-        let max_pos = hay.len() - self.bytes.len();
-        while pos <= max_pos {
+        let max_pos = self.bytes.len() - hay.len();
+        while max_pos <= pos {
             if self.is_at_pos(hay, pos) {
                 return Some(pos);
             }
